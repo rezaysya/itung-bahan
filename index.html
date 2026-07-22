@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Bahan Roll - Modern Dark Mode</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-[#0f172a] text-slate-100 min-h-screen p-4 md:p-8 font-sans antialiased">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- HEADER -->
+        <header class="mb-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center border-b border-slate-800 pb-6 gap-4">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    BahanOptima <span class="text-sm font-medium text-slate-400 px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 ml-2">Roll Mode</span>
+                </h1>
+                <p class="text-slate-400 mt-1 text-sm">Hitung otomatis panjang bahan (H) berdasarkan Lebar Artboard (W) dan target Qty.</p>
+            </div>
+            <div class="text-xs text-slate-500 bg-slate-900 px-3 py-2 rounded-lg border border-slate-800">
+                Semua Satuan: <span class="text-indigo-400 font-bold">Centimeter (cm)</span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- PANEL INPUT -->
+            <div class="bg-[#1e293b]/50 backdrop-blur-xl p-6 rounded-2xl border border-slate-800 lg:col-span-1 flex flex-col gap-5 shadow-xl">
+                <h2 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                    <span class="w-2 h-4 bg-indigo-500 rounded-sm"></span> Konfigurasi Bahan Roll
+                </h2>
+                
+                <!-- Input Lebar Artboard Saja -->
+                <div>
+                    <label for="artboardW" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Lebar Artboard (W)</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-2.5 text-xs text-slate-500 font-mono">W</span>
+                        <input type="number" id="artboardW" value="100" min="1" class="w-full pl-8 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-xl focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition font-mono text-sm text-indigo-300">
+                    </div>
+                </div>
+
+                <!-- Input Desain -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Ukuran Desain (W × H)</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="relative">
+                            <span class="absolute left-3 top-2.5 text-xs text-slate-500 font-mono">W</span>
+                            <input type="number" id="designW" value="9" min="1" class="w-full pl-8 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-xl focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition font-mono text-sm text-emerald-300">
+                        </div>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2.5 text-xs text-slate-500 font-mono">H</span>
+                            <input type="number" id="designH" value="12" min="1" class="w-full pl-8 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-xl focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition font-mono text-sm text-emerald-300">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Jarak/Gap -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Jarak Antar Desain (Gap X / Y)</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="relative">
+                            <span class="absolute left-3 top-2.5 text-xs text-slate-500 font-mono">X</span>
+                            <input type="number" id="gapX" value="1" min="0" step="0.1" class="w-full pl-8 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-xl focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition font-mono text-sm">
+                        </div>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2.5 text-xs text-slate-500 font-mono">Y</span>
+                            <input type="number" id="gapY" value="1" min="0" step="0.1" class="w-full pl-8 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-xl focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition font-mono text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Quantity -->
+                <div>
+                    <label for="qty" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Jumlah Cetak (Qty Pcs)</label>
+                    <input type="number" id="qty" value="50" min="1" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition font-medium text-amber-400">
+                </div>
+
+                <button id="btnHitung" class="w-full mt-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 shadow-lg shadow-indigo-900/30 cursor-pointer text-center tracking-wide text-sm">
+                    Hitung Panjang Bahan
+                </button>
+            </div>
+
+            <!-- PANEL HASIL & VISUALISASI -->
+            <div class="lg:col-span-2 flex flex-col gap-6">
+                
+                <!-- Kartu Perbandingan Komparasi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Opsi Tegak -->
+                    <div id="cardTegak" class="bg-[#1e293b]/30 p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between backdrop-blur-sm">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Opsi A</span>
+                                <span class="px-2 py-0.5 text-xs font-medium rounded-md bg-slate-800 text-slate-300 border border-slate-700">Tegak (Portrait)</span>
+                            </div>
+                            <div class="text-3xl font-black text-slate-100 font-mono tracking-tight" id="resTegakMeter">0 m</div>
+                            <p class="text-xs text-slate-400 mt-2 flex items-center gap-1" id="resTegakDetail">
+                                Muat 0 pcs per baris horizontal
+                            </p>
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-4 pt-2 border-t border-slate-800/60 font-mono" id="resTegakRows">
+                            Total tinggi: 0 cm (0 baris)
+                        </div>
+                    </div>
+
+                    <!-- Opsi Tiduran -->
+                    <div id="cardTiduran" class="bg-[#1e293b]/30 p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between backdrop-blur-sm">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">Opsi B</span>
+                                <span class="px-2 py-0.5 text-xs font-medium rounded-md bg-slate-800 text-slate-300 border border-slate-700">Tiduran (Landscape)</span>
+                            </div>
+                            <div class="text-3xl font-black text-slate-100 font-mono tracking-tight" id="resTiduranMeter">0 m</div>
+                            <p class="text-xs text-slate-400 mt-2 flex items-center gap-1" id="resTiduranDetail">
+                                Muat 0 pcs per baris horizontal
+                            </p>
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-4 pt-2 border-t border-slate-800/60 font-mono" id="resTiduranRows">
+                            Total tinggi: 0 cm (0 baris)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner Rekomendasi -->
+                <div id="rekomendasiKotak" class="hidden bg-emerald-950/40 border border-emerald-800/60 text-emerald-300 px-4 py-3 rounded-xl flex items-center gap-3 shadow-sm shadow-emerald-950/20">
+                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span id="txtRekomendasi" class="text-xs md:text-sm font-medium"></span>
+                </div>
+
+                <!-- Canvas Preview -->
+                <div class="bg-[#1e293b]/40 p-6 rounded-2xl border border-slate-800 flex flex-col items-center shadow-lg">
+                    <div class="w-full flex justify-between items-center mb-4">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span> Visual Preview Terpendek (Paling Hemat)
+                        </h3>
+                        <span id="canvasDimensiBadge" class="text-[11px] font-mono bg-slate-900 border border-slate-800 px-2 py-0.5 rounded text-slate-400">0×0 cm</span>
+                    </div>
+                    
+                    <!-- Ditambahkan max-h-[500px] agar jika artboard sangat panjang ke bawah, container tidak merusak layout web -->
+                    <div class="w-full max-h-[500px] overflow-auto custom-scroll flex justify-center bg-[#0b0f19] p-6 rounded-xl border border-slate-800/80 shadow-inner">
+                        <canvas id="canvasPreview" class="shadow-2xl rounded-sm"></canvas>
+                    </div>
+                    <div class="flex gap-4 mt-3 text-[10px] text-slate-500 font-mono">
+                        <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-[#312e81] border border-[#4f46e5] rounded-sm"></span> Area Desain</div>
+                        <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-[#1e293b] rounded-sm"></span> Jarak Potong (Gap)</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIKA CORE JAVASCRIPT -->
+    <script>
+        document.getElementById('btnHitung').addEventListener('click', hitungPemakaian);
+        window.onload = hitungPemakaian;
+
+        function hitungPemakaian() {
+            const artW = parseFloat(document.getElementById('artboardW').value);
+            const desW = parseFloat(document.getElementById('designW').value);
+            const desH = parseFloat(document.getElementById('designH').value);
+            const gapX = parseFloat(document.getElementById('gapX').value);
+            const gapY = parseFloat(document.getElementById('gapY').value);
+            const qty = parseInt(document.getElementById('qty').value);
+
+            if (!artW || !desW || !desH || !qty) {
+                alert("Harap isi semua input angka dengan benar!");
+                return;
+            }
+
+            // Hitung opsi A (Tegak) & opsi B (Tiduran)
+            const hitungTegak = kalkulasiRoll(artW, desW, desH, gapX, gapY, qty);
+            const hitungTiduran = kalkulasiRoll(artW, desH, desW, gapX, gapY, qty);
+
+            updateUIHasil(hitungTegak, hitungTiduran);
+
+            // Pilih yang total meternya paling kecil (paling pendek)
+            let hasilTerbaik = hitungTegak;
+            if (hitungTiduran.totalMeter < hitungTegak.totalMeter && hitungTiduran.cols > 0) {
+                hasilTerbaik = hitungTiduran;
+            }
+
+            // Update badge dimensi riil artboard hasil perhitungan (W tetap, H otomatis)
+            document.getElementById('canvasDimensiBadge').innerText = `${artW} × ${hasilTerbaik.totalTinggiCm.toFixed(1)} cm`;
+
+            // Gambar artboard dengan H otomatis ke canvas
+            gambarArtboard(artW, hasilTerbaik.totalTinggiCm, hasilTerbaik.wPakai, hasilTerbaik.hPakai, gapX, gapY, hasilTerbaik.cols, hasilTerbaik.totalBaris, qty);
+        }
+
+        function kalkulasiRoll(artW, dW, dH, gX, gY, qty) {
+            // Hitung berapa pcs muat menyamping (horizontal)
+            const cols = Math.floor((artW + gX) / (dW + gX));
+            
+            let totalBarisDibutuhkan = 0;
+            let totalTinggiCm = 0;
+            let totalMeter = 0;
+
+            if (cols > 0) {
+                // Hitung berapa baris ke bawah yang diperlukan untuk menampung total Qty
+                totalBarisDibutuhkan = Math.ceil(qty / cols);
+                
+                // Rumus Tinggi Otomatis: (jumlah baris * tinggi desain) + ((jumlah baris - 1) * gap vertikal)
+                if (totalBarisDibutuhkan > 0) {
+                    totalTinggiCm = (totalBarisDibutuhkan * dH) + ((totalBarisDibutuhkan - 1) * gY);
+                    totalMeter = totalTinggiCm / 100; // Konversi cm ke meter
+                }
+            }
+
+            return {
+                cols: cols > 0 ? cols : 0,
+                totalBaris: totalBarisDibutuhkan,
+                totalTinggiCm: totalTinggiCm,
+                totalMeter: totalMeter,
+                wPakai: dW,
+                hPakai: dH
+            };
+        }
+
+        function updateUIHasil(tegak, tiduran) {
+            const txtTegakMeter = document.getElementById('resTegakMeter');
+            const txtTegakDetail = document.getElementById('resTegakDetail');
+            const txtTegakRows = document.getElementById('resTegakRows');
+            const cardTegak = document.getElementById('cardTegak');
+
+            const txtTiduranMeter = document.getElementById('resTiduranMeter');
+            const txtTiduranDetail = document.getElementById('resTiduranDetail');
+            const txtTiduranRows = document.getElementById('resTiduranRows');
+            const cardTiduran = document.getElementById('cardTiduran');
+
+            const kotakReko = document.getElementById('rekomendasiKotak');
+            const txtReko = document.getElementById('txtRekomendasi');
+
+            // UI Opsi Tegak
+            if (tegak.cols === 0) {
+                txtTegakMeter.innerText = "Tidak Muat";
+                txtTegakDetail.innerText = "Lebar desain melebihi lebar artboard";
+                txtTegakRows.innerText = "Total tinggi: -";
+            } else {
+                txtTegakMeter.innerText = `${tegak.totalMeter.toFixed(2)} m`;
+                txtTegakDetail.innerText = `Muat ${tegak.cols} pcs per baris horizontal`;
+                txtTegakRows.innerText = `Total tinggi: ${tegak.totalTinggiCm.toFixed(1)} cm (${tegak.totalBaris} baris)`;
+            }
+
+            // UI Opsi Tiduran
+            if (tiduran.cols === 0) {
+                txtTiduranMeter.innerText = "Tidak Muat";
+                txtTiduranDetail.innerText = "Panjang desain setelah diputar melebihi lebar artboard";
+                txtTiduranRows.innerText = "Total tinggi: -";
+            } else {
+                txtTiduranMeter.innerText = `${tiduran.totalMeter.toFixed(2)} m`;
+                txtTiduranDetail.innerText = `Muat ${tiduran.cols} pcs per baris horizontal`;
+                txtTiduranRows.innerText = `Total tinggi: ${tiduran.totalTinggiCm.toFixed(1)} cm (${tiduran.totalBaris} baris)`;
+            }
+
+            // Reset border warna
+            cardTegak.className = cardTegak.className.replace(/border-emerald-500\/50|bg-emerald-950\/10|border-slate-800/g, '') + " border-slate-800";
+            cardTiduran.className = cardTiduran.className.replace(/border-emerald-500\/50|bg-emerald-950\/10|border-slate-800/g, '') + " border-slate-800";
+
+            if (tegak.cols === 0 && tiduran.cols === 0) {
+                kotakReko.classList.add('hidden');
+                return;
+            }
+
+            kotakReko.classList.remove('hidden');
+            
+            // Rekomendasi berdasarkan total meter terpendek
+            if (tegak.cols > 0 && (tiduran.cols === 0 || tegak.totalMeter <= tiduran.totalMeter)) {
+                cardTegak.className = cardTegak.className.replace("border-slate-800", "border-emerald-500/50 bg-emerald-950/10 shadow-lg shadow-emerald-950/20");
+                txtReko.innerHTML = `Rekomendasi: Posisi <b>Tegak (Portrait)</b> lebih hemat/optimal. Hanya membutuhkan panjang bahan <b>${tegak.totalMeter.toFixed(2)} meter</b>.`;
+            } else {
+                cardTiduran.className = cardTiduran.className.replace("border-slate-800", "border-emerald-500/50 bg-emerald-950/10 shadow-lg shadow-emerald-950/20");
+                txtReko.innerHTML = `Rekomendasi: Posisi <b>Tiduran (Landscape)</b> lebih hemat/optimal. Hanya membutuhkan panjang bahan <b>${tiduran.totalMeter.toFixed(2)} meter</b>.`;
+            }
+        }
+
+        function gambarArtboard(artW, autoH, dW, dH, gX, gY, cols, rows, qty) {
+            const canvas = document.getElementById('canvasPreview');
+            const ctx = canvas.getContext('2d');
+
+            // Pertahankan lebar canvas preview agar pas di layar
+            const maxDisplayWidth = 450; 
+            const scale = maxDisplayWidth / artW; 
+
+            // Dimensi canvas mengikuti lebar artboard tetap dan tinggi otomatis yang dikalkulasi
+            canvas.width = artW * scale;
+            canvas.height = (autoH > 0 ? autoH : 100) * scale;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Background canvas artboard
+            ctx.fillStyle = '#111827'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(0, 0, canvas.width, canvas.height);
+
+            if (cols === 0 || rows === 0) {
+                ctx.fillStyle = '#f87171';
+                ctx.font = '14px monospace';
+                ctx.fillText('Desain tidak muat pada lebar artboard!', 15, 30);
+                return;
+            }
+
+            let countDrawn = 0;
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    if (countDrawn >= qty) break;
+
+                    const xCm = c * (dW + gX);
+                    const yCm = r * (dH + gY);
+
+                    const xPx = xCm * scale;
+                    const yPx = yCm * scale;
+                    const dWPx = dW * scale;
+                    const dHPx = dH * scale;
+                    const gXPx = gX * scale;
+                    const gYPx = gY * scale;
+
+                    // Menggambar indikator gap
+                    ctx.fillStyle = '#1e293b';
+                    if (gX > 0 && c < cols - 1) {
+                        ctx.fillRect(xPx + dWPx, yPx, gXPx, dHPx);
+                    }
+                    if (gY > 0 && r < rows - 1) {
+                        ctx.fillRect(xPx, yPx + dHPx, dWPx + (c < cols - 1 ? gXPx : 0), gYPx);
+                    }
+
+                    // Menggambar kotak desain (Indigo)
+                    ctx.fillStyle = '#312e81'; 
+                    ctx.fillRect(xPx, yPx, dWPx, dHPx);
+
+                    ctx.strokeStyle = '#4f46e5'; 
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(xPx, yPx, dWPx, dHPx);
+
+                    // Nomor urutan
+                    countDrawn++;
+                    ctx.fillStyle = '#818cf8';
+                    ctx.font = `bold ${Math.max(10, scale * (dW/3.2))}px monospace`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(countDrawn, xPx + (dWPx / 2), yPx + (dHPx / 2));
+                }
+            }
+        }
+    </script>
+</body>
+</html>
